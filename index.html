@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCurt IOT</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/949136de06.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    <h2 class="logo">AutoCurt IOT</h2>
+    <input type="checkbox" id="check" />
+    <label for="check" class="mostrar-menu">&#8801;</label>
+    <nav class="menu">
+      <a href="https://samuelnieto088-wq.github.io/redes-y-comuni/">REDES Y COMUNICACIONES</a>
+      <a href="#proyecto">PROYECTO</a>
+      <a href="#desarrollo">DESARROLLO</a>
+      <a href="#contacto">CONTACTO</a>
+      <label for="check" class="esconder-menu">&#215;</label>
+    </nav>
+  </header>
+
+  <section id="banner">
+    <div class="contenido-banner">
+      <h3>
+        <span>AutoCurt IOT:</span> Monitoreo de intensidad de luz solar<br />
+        es un sistema inteligente que detecta la intensidad de la luz solar y controla automáticamente la apertura y cierre de cortinas. Su objetivo es regular la iluminación natural en los espacios, mejorar el confort térmico y visual, y optimizar el consumo energético, todo mediante un funcionamiento automático y eficiente.
+      </h3>
+      <a href="#proyecto" class="boton-empezar">Conoce el Proyecto</a>
+    </div>
+  </section>
+
+  <section id="proyecto">
+    <div class="proyecto-card">
+      <div class="icono-proyecto">
+        <i class="fa-solid fa-lightbulb fa-4x"></i>
+      </div>
+      <h4>Nuestra Visión</h4>
+      <p>
+        Transformar los espacios cotidianos mediante la automatización inteligente de cortinas, utilizando tecnología IoT para mejorar el confort, optimizar el uso de la luz natural y promover un consumo energético más eficiente, aportando soluciones prácticas, accesibles y sostenibles para hogares y oficinas.
+      </p>
+      <a href="#" class="boton-saber-mas" data-pdf="entorno economico.pdf">
+        <i class="fa-solid fa-circle-info"></i> Saber Más
+      </a>
+    </div>
+    <div class="proyecto-card">
+      <div class="icono-proyecto">
+        <i class="fa-solid fa-microchip fa-4x"></i>
+      </div>
+      <h4>Tecnología Aplicada</h4>
+      <p>Nuestro sistema utiliza un sensor de luz para medir la intensidad de la iluminación solar en tiempo real. Los datos son procesados por un microcontrolador ESP32, que activa automáticamente un motor para abrir o cerrar las cortinas según las condiciones de luz, permitiendo una regulación eficiente y automática del ingreso de luz natural.
+      </p>
+      <a href="#" class="boton-saber-mas" data-pdf="administracion.pdf">
+        <i class="fa-solid fa-file-lines"></i> Ficha Técnica
+      </a>
+    </div>
+  </section>
+
+  <section id="caracteristicas">
+    <div class="contenido-iconos">
+      <div class="caracteristica-card">
+        <i class="fa-solid fa-seedling fa-4x"></i>
+        <h6>Monitoreo en Tiempo Real</h6>
+        <p>Controla la apertura y cierre de tus cortinas y supervisa la intensidad de la luz solar desde cualquier lugar y en cualquier momento, garantizando un ambiente cómodo y eficiente sin necesidad de intervención manual.</p>
+      </div>
+      <div class="caracteristica-card">
+        <i class="fa-solid fa-chart-line fa-4x"></i>
+        <h6>Análisis de Datos</h6>
+        <p>Visualiza tendencias y patrones de la luz solar para ajustar automáticamente la posición de las cortinas, optimizando la iluminación natural, el confort térmico y el consumo energético en tu espacio.</p>
+      </div>
+      <div class="caracteristica-card">
+        <i class="fa-solid fa-bell fa-4x"></i>
+        <h6>Alertas Inteligentes</h6>
+        <p>Recibe notificaciones en tu dispositivo cuando la intensidad de luz alcance niveles que requieran abrir o cerrar las cortinas, asegurando un ambiente cómodo y eficiente sin necesidad de supervisión constante.</p>
+      </div>
+    </div>
+    <div class="boton-iconos">
+      <a href="#" class="boton-saber-mas" data-pdf="features.pdf">
+        <i class="fa-solid fa-list-check"></i> Ver Todas las Características
+      </a>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h4>Contáctanos</h4>
+    <form action="https://formspree.io/f/mrgnoarv" method="POST">
+      <div class="datos-form">
+        <div class="nombre">
+          <label for="nombre"><i class="fa-solid fa-user"></i> Nombre</label>
+          <input type="text" name="nombre" id="nombre" placeholder="Ingresa tu Nombre" required />
+        </div>
+        <div class="email">
+          <label for="email"><i class="fa-solid fa-envelope"></i> Correo</label>
+          <input type="email" name="email" id="email" placeholder="Ingresa tu correo" required />
+        </div>
+      </div>
+      <div class="mensaje">
+        <label for="mensaje"><i class="fa-solid fa-message"></i> Mensaje</label>
+        <textarea name="mensaje" id="mensaje" cols="30" rows="5" placeholder="Escribe tu consulta sobre el proyecto"></textarea>
+      </div>
+      <div class="boton-formulario">
+        <button type="submit" class="boton-enviar">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Mensaje
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Proyecto AutoCurt IOT</p>
+  </footer>
+
+  <div id="modalPDF" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <iframe id="pdfViewer" src="" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const modal = document.getElementById('modalPDF');
+      const pdfViewer = document.getElementById('pdfViewer');
+      const closeBtn = document.querySelector('.close');
+      const viewButtons = document.querySelectorAll('.boton-saber-mas');
+
+      viewButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+          const pdfFile = button.getAttribute('data-pdf');
+          if (pdfFile) {
+            e.preventDefault();
+            pdfViewer.src = pdfFile;
+            modal.style.display = 'block';
+          }
+        });
+      });
+
+      closeBtn.onclick = function () {
+        modal.style.display = 'none';
+        pdfViewer.src = '';
+      }
+
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          modal.style.display = 'none';
+          pdfViewer.src = '';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
